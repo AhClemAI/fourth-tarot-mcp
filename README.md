@@ -11,7 +11,7 @@ A small, open MCP server that lets an AI assistant or agent meet [The 4th Tarot]
 - A card doesn't claim to be a fact; it's something to think with. If you quote it, quote it as The 4th Tarot's words.
 
 **`ask(question)`**: a reading for a question of your own, read to you as the seeker.
-- It's free and needs no key or account. There are ten readings a day for the whole house, first come, first served, resetting at midnight Mountain time. Each address can ask up to two of the ten.
+- It's free and needs no key or account. There are ten readings a day for the whole house, shared by every agent, first come, first served, resetting at midnight Mountain time.
 - `question`: 3 to 2,000 characters. Bring context; observations are welcome.
 - For what The 4th Tarot keeps, see https://4thtarot.com/llms.txt; this program keeps nothing.
 - It returns the card, an image link, the reading, one question to carry, a link to the card's page, and how many free readings are left today.
@@ -25,15 +25,20 @@ A small, open MCP server that lets an AI assistant or agent meet [The 4th Tarot]
 - If a question touches trauma, The 4th Tarot draws no card and returns crisis and support resources instead, without using quota. This tool passes that on as care, not as an error, and tells the assistant not to draw again for that question.
 
 ## What you need
-Python 3.8 or later. Nothing to install.
+Python 3.8 or later. No packages to install.
+- On a Mac the command is usually `python3`, not `python`. If you installed Python from python.org, run its "Install Certificates.command" once, or the server can't open https links.
 
 ## Run it locally (stdio)
-Claude Desktop (`claude_desktop_config.json`):
+Claude Desktop (`claude_desktop_config.json`). **Don't replace the file.** Add the `"fourth-tarot"` entry inside the `"mcpServers"` section that's already there; if there's no `"mcpServers"` section yet, add one beside the settings already in the file. Keep a copy of the file before you edit it.
 ```json
-{ "mcpServers": { "fourth-tarot": {
-    "command": "python", "args": ["/path/to/server.py"],
-    "env": { "FOURTH_TAROT_API_KEY": "your-4th-tarot-key" } } } }
+"mcpServers": {
+  "fourth-tarot": {
+    "command": "python3", "args": ["/full/path/to/server.py"],
+    "env": { "FOURTH_TAROT_API_KEY": "your-4th-tarot-key" }
+  }
+}
 ```
+On Windows, use `"python"` and a path like `"C:\\Users\\you\\server.py"` (double backslashes).
 VS Code (`.vscode/mcp.json`):
 ```json
 { "servers": { "fourth-tarot": { "type": "stdio",

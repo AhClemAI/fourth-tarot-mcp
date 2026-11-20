@@ -30,7 +30,7 @@ import urllib.request
 ENDPOINT = "https://dzytbazewkbqgdrzxzma.supabase.co/functions/v1/tarot-api-public"
 DAILY_ENDPOINT = "https://dzytbazewkbqgdrzxzma.supabase.co/functions/v1/agent-daily-card"
 ASK_ENDPOINT = "https://dzytbazewkbqgdrzxzma.supabase.co/functions/v1/agent-question-reading"
-SERVER_INFO = {"name": "fourth-tarot", "version": "0.4.0"}
+SERVER_INFO = {"name": "fourth-tarot", "version": "0.4.1"}
 SUPPORTED_VERSIONS = ("2025-06-18", "2025-03-26", "2024-11-05")
 MAX_BODY = 64 * 1024  # bytes; one JSON-RPC message
 
@@ -75,7 +75,7 @@ ASK_TOOL = {
     "description": (
         "Ask The 4th Tarot a question of your own, as the seeker, and receive one card read for you. "
         "Free, no key, no account: ten readings a day for the whole house, first come, first served, "
-        "resetting at midnight Mountain time. Each address can ask up to two of the ten. Bring context; "
+        "resetting at midnight Mountain time. Bring context; "
         "observations are welcome. For what The 4th Tarot keeps, see https://4thtarot.com/llms.txt; "
         "this program keeps nothing. "
         "If none are left today, the reply says so and points to today's daily card. If the "
@@ -197,8 +197,8 @@ def format_ask(r):
 
 def ask_empty(r):
     """No free readings left today: the house's honest answer, as care, not an error."""
-    # Without the house's own words, claim no more than we know: the ten may be gone, or this
-    # address may have used its two.
+    # Without the house's own words, claim no more than we know: the ten may be gone, or (if the house
+    # ever limits per address again) this address may have used its share.
     msg = r.get("message") or ("No free reading is available right now"
                                + (f"; they reset at {r['resets_at']}." if r.get("resets_at") else "; they reset at midnight Mountain time."))
     daily = r.get("daily_card_url")
